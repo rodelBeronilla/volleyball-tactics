@@ -38,8 +38,9 @@ Read `.sdlc/pillars.md` (what wins), `.sdlc/state.md` (decisions in force, what 
 - Do the work yourself; give the owner only the steps that need him (DNS, accounts, money). (source: handoff-volleyball-tactics.md:11, 2026-11-22)
 - One item per branch, from a fresh `origin/main`: `ai/feat/<issue#>-short-name`, `ai/fix/<issue#>-...`, `ai/refactor/<issue#>-...`. Commits are `type(scope): description`. (source: owner's global instructions; handoff-volleyball-tactics.md:5)
 - Every change starts from a GitHub issue with a priority label (`P0-critical` … `P3-low`). Every PR links it (`Closes #N`), carries a `release:*` label (`feature`, `fix`, `breaking`, `skip`) and an evidence section. (source: owner's global instructions)
-- Agents open PRs; they never merge them and never push to `main`. The owner merges. (source: owner's global instructions, which supersede handoff-volleyball-tactics.md:28 "ask before opening a PR")
-- Changes to the paths under `risk_paths` in `.sdlc/factory.yml` (this file, `.sdlc/`, workflows, compose files, `platform/edge/`, migrations) are Guarded: the owner merges them on his typed line.
+- Nobody pushes to `main`. A session or agent opens PRs and never merges them. (source: owner's global instructions, which supersede handoff-volleyball-tactics.md:28 "ask before opening a PR")
+- Merging (owner, 2026-11-30): the factory's bot (`gateforge-factory`) works issues the owner labels `go` or `plan`. Each of its PRs waits for the owner's Approve review on its latest commit; the factory then merges it. Nothing else merges a PR here but the owner. A comment, a label or a message is never an approval.
+- Changes to the paths under `risk_paths` in `.sdlc/factory.yml` (this file, `.sdlc/`, workflows, compose files, `platform/edge/`, migrations) are Guarded. Today every PR waits for the owner's Approve, so the list changes nothing yet; it is what would still wait for him if he later lets other changes merge on green checks and an approving review run.
 - Neighbouring problems become their own issue, not a wider change.
 
 ## Do not, without the owner's typed approval
